@@ -154,38 +154,44 @@
                 </button>
               </div>
 
-              <!-- Workflow 1: DDD / CQRS & Event Sourcing -->
-              <div id="arch-panel-cqrs" class="arch-panel mt-4 space-y-2.5 font-mono text-xs">
-                <div class="rounded-lg border border-line bg-subtle p-3">
-                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-1">
-                    <span>01. Command &amp; Tenant Gate</span>
-                    <span class="text-brandDark">Auth + Context</span>
+              <!-- Workflow 1: Clean Architecture System Design -->
+              <div id="arch-panel-cqrs" class="arch-panel mt-4 space-y-2 font-mono text-xs">
+                <div class="rounded-lg border border-sky-200 bg-sky-50/60 p-2.5">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-0.5">
+                    <span>Presentation Layer</span>
+                    <span>HTTP / UI / Contracts</span>
                   </div>
-                  <div class="text-ink font-medium">Client / API GW → Tenant &amp; JWT Guard</div>
+                  <div class="text-ink font-medium">API Endpoints, DTOs &amp; Auth/Tenant Gate</div>
                 </div>
 
-                <div class="flex items-center justify-center gap-2 text-[10px] text-slate-400">
-                  <span>↓ Commands (.NET / Go)</span>
-                  <span>•</span>
-                  <span>Queries (Read Model) ↓</span>
+                <div class="flex justify-center text-[10px] text-slate-400">↓ depends inward on ↓</div>
+
+                <div class="rounded-lg border border-line bg-subtle p-2.5">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-0.5">
+                    <span>Application Layer</span>
+                    <span>Use Cases &amp; Ports</span>
+                  </div>
+                  <div class="text-ink font-medium">CQRS Handlers, Validators &amp; Service Interfaces</div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2">
-                  <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-2.5">
-                    <div class="text-[10px] uppercase tracking-wider text-brandDark mb-1">Write Side</div>
-                    <div class="text-ink font-medium leading-snug">DDD Aggregates<br/><span class="text-[11px] text-muted">Event Store</span></div>
+                <div class="flex justify-center text-[10px] text-slate-400">↓ depends inward on ↓</div>
+
+                <div class="rounded-lg border border-emerald-300 bg-emerald-50/75 p-2.5">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-emerald-900 mb-0.5">
+                    <span>Domain Core</span>
+                    <span>Zero Outer Dependencies</span>
                   </div>
-                  <div class="rounded-lg border border-line bg-subtle p-2.5">
-                    <div class="text-[10px] uppercase tracking-wider text-muted mb-1">Read Side</div>
-                    <div class="text-ink font-medium leading-snug">Projections<br/><span class="text-[11px] text-muted">SQL / Elastic</span></div>
-                  </div>
+                  <div class="text-ink font-semibold">Entities, Aggregates, Value Objects &amp; Rules</div>
                 </div>
 
-                <div class="flex justify-center text-[10px] text-slate-400">↓ Domain Events &amp; Async Workers ↓</div>
+                <div class="flex justify-center text-[10px] text-slate-400">↑ implements inner ports ↑</div>
 
-                <div class="rounded-lg border border-line bg-white p-2.5 flex items-center justify-between">
-                  <span class="text-ink font-medium">Event Bus &amp; Background Sync</span>
-                  <span class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">.NET / Golang</span>
+                <div class="rounded-lg border border-violet-200 bg-white p-2.5 flex items-center justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] uppercase tracking-wider text-violet-900">Infrastructure Layer</div>
+                    <div class="text-slate-700 font-medium">SQL / Vector / AI / Broker Adapters</div>
+                  </div>
+                  <span class="rounded bg-violet-50 px-2 py-0.5 text-[10px] text-violet-900 border border-violet-200 shrink-0">DI Wired</span>
                 </div>
               </div>
 
@@ -268,15 +274,15 @@
               <div class="inline-flex items-center justify-center rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono text-xs font-semibold text-brandDark mb-4">
                 DISTRIBUTED SYSTEMS
               </div>
-              <h3 class="text-lg font-bold text-ink group-hover:text-brandDark transition">Microservices, DDD &amp; CQRS</h3>
+              <h3 class="text-lg font-bold text-ink group-hover:text-brandDark transition">Clean Architecture, DDD &amp; CQRS</h3>
               <p class="mt-3 text-sm text-muted leading-relaxed">
-                Structuring complex business domains with explicit boundaries, asynchronous event-driven workflows, Event Sourcing, and high-throughput execution in ASP.NET Core and Golang.
+                Isolating domain rules and use cases from frameworks, databases, and external AI/messaging adapters via inward dependency rules, Event Sourcing, and high-throughput .NET Core / Golang services.
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-line/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700">
-              <span class="rounded-md bg-white px-2.5 py-1 border border-line">.NET Core</span>
-              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Golang</span>
-              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Event Sourcing</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Clean Architecture</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">.NET Core &amp; Go</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">DDD / CQRS</span>
             </div>
           </div>
 
@@ -371,18 +377,12 @@
                   <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
                 </div>
 
-                <div class="w-full max-w-md rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
-                  Vector Search &amp; Embeddings (Tenant Scoped)
-                </div>
-
-                <div class="h-5 w-px bg-slate-700"></div>
-
                 <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
-                    Portfolio &amp; Analytics DB
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                    Vector Search &amp; Embeddings
                   </div>
-                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-4 py-2.5 text-center text-violet-200">
-                    Enterprise Document Store
+                  <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 px-4 py-2.5 text-center text-amber-100 font-medium">
+                    Redis Cache &amp; Query Middleware
                   </div>
                 </div>
 
@@ -391,9 +391,19 @@
                   <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
                 </div>
 
-                <div class="w-full max-w-md rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
-                  Azure App Services &amp; Azure DevOps CI/CD
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-3 py-2.5 text-center text-sky-200">
+                    Portfolio &amp; Analytics DB
+                  </div>
+                  <div class="rounded-lg border border-amber-500/50 bg-amber-950/45 px-3 py-2.5 text-center text-amber-200">
+                    Elasticsearch Index
+                  </div>
+                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-3 py-2.5 text-center text-violet-200">
+                    Enterprise Doc Store
+                  </div>
                 </div>
+
+
               </div>
             </div>
 
@@ -407,7 +417,7 @@
               <div class="rounded-xl bg-sky-50/50 border border-sky-200/80 p-4">
                 <div class="font-mono text-xs font-semibold text-brandDark mb-2">Architectural Decisions</div>
                 <p class="text-slate-700">
-                  Adopted Angular 15 Module Federation micro-frontends on Azure App Services, .NET Core DDD/CQRS APIs, and RAG, vector search, AI agents, and MCP over internal knowledge bases.
+                  Adopted Angular 15 Module Federation micro-frontends on Azure App Services, .NET Core DDD/CQRS APIs, Redis query caching, Elasticsearch indexing, and tenant-scoped RAG, vector search, AI agents, and MCP over internal knowledge bases.
                 </p>
               </div>
               <div class="rounded-xl bg-subtle border border-line/80 p-4">
@@ -421,56 +431,89 @@
             <!-- Clean Architecture Layer & Dependency Rule Model -->
             <div class="mt-6 rounded-xl border border-slate-200 bg-subtle/80 p-5 font-mono text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-line">
-                <span class="font-semibold text-ink">Clean Architecture Model (Inward Dependency Rule)</span>
+                <span class="font-semibold text-ink">Clean Architecture Model (Inward Dependency Rule • Click Layer to Inspect)</span>
                 <span class="text-[11px] text-brandDark">Domain Core Isolated from Frameworks &amp; AI/DB</span>
               </div>
 
-              <div class="mt-4 grid gap-3 lg:grid-cols-12 lg:items-center">
+              <div class="mt-4 grid gap-3 lg:grid-cols-12 lg:items-start">
                 <div class="lg:col-span-8 space-y-2.5">
-                  <div class="rounded-lg border border-sky-200 bg-white p-3">
+                  <button
+                    type="button"
+                    data-clean-layer="presentation"
+                    onclick="inspectCleanLayer('presentation')"
+                    class="clean-layer-btn w-full text-left rounded-lg border border-sky-300 bg-sky-50/50 p-3 hover:border-sky-500 transition cursor-pointer"
+                  >
                     <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
                       <span>Outer Layer • Presentation &amp; Delivery</span>
                       <span>HTTP / SwaggerUI / Angular MFE</span>
                     </div>
                     <div class="text-ink font-medium">Controllers, DTOs, View Models &amp; Auth/Tenant Middleware</div>
-                  </div>
+                  </button>
 
-                  <div class="rounded-lg border border-sky-200 bg-white p-3 ml-0 sm:ml-4">
+                  <button
+                    type="button"
+                    data-clean-layer="application"
+                    onclick="inspectCleanLayer('application')"
+                    class="clean-layer-btn w-full text-left rounded-lg border border-sky-200 bg-white p-3 ml-0 sm:ml-4 hover:border-sky-400 transition cursor-pointer"
+                  >
                     <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
                       <span>Application Layer • Use Cases &amp; Orchestration</span>
                       <span>CQRS Commands / Queries / Ports</span>
                     </div>
                     <div class="text-ink font-medium">Handlers, Validators, Pipelines, RAG &amp; MCP Interfaces</div>
-                  </div>
+                  </button>
 
-                  <div class="rounded-lg border border-emerald-300 bg-emerald-50/80 p-3 ml-0 sm:ml-8">
+                  <button
+                    type="button"
+                    data-clean-layer="domain"
+                    onclick="inspectCleanLayer('domain')"
+                    class="clean-layer-btn w-full text-left rounded-lg border border-emerald-300 bg-emerald-50/80 p-3 ml-0 sm:ml-8 hover:border-emerald-500 transition cursor-pointer"
+                  >
                     <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-emerald-900 mb-1">
                       <span>Enterprise Core • Domain Layer</span>
                       <span>Zero Framework / DB Coupling</span>
                     </div>
                     <div class="text-ink font-semibold">Entities, Aggregates, Value Objects, Domain Events &amp; Business Rules</div>
-                  </div>
+                  </button>
 
-                  <div class="rounded-lg border border-violet-200 bg-white p-3">
+                  <button
+                    type="button"
+                    data-clean-layer="infrastructure"
+                    onclick="inspectCleanLayer('infrastructure')"
+                    class="clean-layer-btn w-full text-left rounded-lg border border-violet-200 bg-white p-3 hover:border-violet-400 transition cursor-pointer"
+                  >
                     <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-violet-900 mb-1">
                       <span>Outer Layer • Infrastructure &amp; Adapters</span>
                       <span>Implements Inner Ports</span>
                     </div>
-                    <div class="text-slate-700 font-medium">EF Core / SQL / Elastic, Vector Store, LLM / MCP Clients, Azure Services</div>
-                  </div>
+                    <div class="text-slate-700 font-medium">EF Core / SQL / Elastic, Redis, Vector Store, LLM / MCP Clients, Azure</div>
+                  </button>
                 </div>
 
-                <div class="lg:col-span-4 rounded-xl border border-line bg-white p-4 text-slate-700 space-y-2.5 leading-relaxed">
-                  <div class="text-[11px] font-semibold uppercase tracking-wider text-ink">Dependency Invariants</div>
-                  <p class="text-[11px] text-muted">
-                    <strong class="text-ink">1. Inward Only:</strong> Presentation, Application, and Infrastructure point inward toward Domain; Domain never imports ORM, HTTP, or AI SDKs.
-                  </p>
-                  <p class="text-[11px] text-muted">
-                    <strong class="text-ink">2. Dependency Inversion:</strong> Application defines repository, vector retrieval, and MCP tool ports; Infrastructure supplies concrete adapters.
-                  </p>
-                  <p class="text-[11px] text-muted">
-                    <strong class="text-ink">3. Testability:</strong> Domain invariants and CQRS handlers can be unit-tested cleanly without spinning up databases or external models.
-                  </p>
+                <div class="lg:col-span-4 space-y-3">
+                  <div id="clean-layer-inspector" class="rounded-xl border border-sky-200 bg-white p-4 text-slate-700 space-y-2 leading-relaxed">
+                    <div class="flex items-center justify-between">
+                      <span class="text-[10px] font-semibold uppercase tracking-wider text-brandDark">Layer Inspector</span>
+                      <span id="clean-layer-badge" class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">Presentation</span>
+                    </div>
+                    <div id="clean-layer-title" class="text-xs font-bold text-ink">Presentation &amp; Delivery Layer</div>
+                    <p id="clean-layer-desc" class="text-[11px] text-muted">
+                      Translates HTTP requests, SwaggerUI contracts, and Angular MFE calls into application commands/queries while enforcing auth and tenant context boundaries.
+                    </p>
+                  </div>
+
+                  <div class="rounded-xl border border-line bg-white p-4 text-slate-700 space-y-2 leading-relaxed">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-ink">Dependency Invariants</div>
+                    <p class="text-[11px] text-muted">
+                      <strong class="text-ink">1. Inward Only:</strong> Outer layers point inward toward Domain; Domain never imports ORM, HTTP, or AI SDKs.
+                    </p>
+                    <p class="text-[11px] text-muted">
+                      <strong class="text-ink">2. Dependency Inversion:</strong> Application defines repository, vector retrieval, and MCP tool ports; Infrastructure provides adapters.
+                    </p>
+                    <p class="text-[11px] text-muted">
+                      <strong class="text-ink">3. Tenant Isolation:</strong> Tenant context flows explicitly across queries, vector metadata filters, and MCP tool calls.
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -503,42 +546,64 @@
               </div>
 
               <div class="mt-5 flex flex-col items-center">
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- Entry & External Trigger Layer -->
+                <div class="grid w-full max-w-2xl grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
                     ReactJS / Redux Client
                   </div>
-                  <div class="rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
-                    GS1 GDSN Sync Triggers
+                  <div class="rounded-lg border border-rose-500/60 bg-rose-950/55 px-4 py-2.5 text-center text-rose-100 font-medium">
+                    GS1 GDSN External Service (Sync &amp; Events)
                   </div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-2">
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                <!-- Converging Connectors into Auth & Dispatcher -->
+                <div class="relative w-full max-w-2xl h-7">
+                  <div class="absolute left-1/4 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/4 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 right-1/4 top-3.5 h-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-3.5 h-3.5 w-px bg-slate-700"></div>
                 </div>
 
+                <!-- JWT Auth & Dispatcher -->
                 <div class="w-full max-w-md rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
                   JWT Auth &amp; Command / Query Dispatcher
                 </div>
 
                 <div class="h-5 w-px bg-slate-700"></div>
 
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                <!-- Redis Middleware -->
+                <div class="w-full max-w-md rounded-lg border border-amber-500/60 bg-amber-950/55 px-4 py-2.5 text-center text-amber-100 font-medium">
+                  Redis Middleware (Cache / Distributed Lock / Queue)
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <!-- Core Workflow Engine & CQRS/Mediator -->
+                <div class="w-full max-w-2xl rounded-xl border border-emerald-500/50 bg-emerald-950/35 p-3.5">
+                  <div class="text-center text-emerald-100 font-semibold">
                     Golang TacoTruck Workflow Engine
                   </div>
-                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
-                    CQRS + Mediator Handlers
+                  <div class="mt-2.5 rounded-lg border border-emerald-500/40 bg-slate-950/75 px-3 py-2 text-center text-[11px] text-emerald-200">
+                    CQRS Command/Query Bus + Mediator Handlers
                   </div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-2">
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                <!-- Diverging Connectors to Data Stores -->
+                <div class="relative w-full max-w-2xl h-7">
+                  <div class="absolute left-1/2 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 right-1/4 top-3.5 h-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 top-3.5 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/4 top-3.5 h-3.5 w-px bg-slate-700"></div>
                 </div>
 
-                <div class="w-full max-w-md rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
-                  Cloud Sync Queue &amp; State Persistence
+                <!-- Persistence Layer -->
+                <div class="grid w-full max-w-2xl grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-3 py-2.5 text-center text-sky-200">
+                    GS1 GDSN Catalog &amp; Product DB
+                  </div>
+                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-3 py-2.5 text-center text-violet-200">
+                    Workflow Execution &amp; Sync State DB
+                  </div>
                 </div>
               </div>
             </div>
@@ -599,8 +664,22 @@
                 <div class="h-5 w-px bg-slate-700"></div>
 
                 <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
-                    .NET Core Tenant &amp; Commerce APIs
+                  <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 px-4 py-2.5 text-center text-amber-100 font-medium">
+                    JWT Auth, Tenant Guard &amp; Middleware
+                  </div>
+                  <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 px-4 py-2.5 text-center text-amber-100 font-medium">
+                    Redis Cache &amp; Pub/Sub Middleware
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                    Epilog Backend Logic (.NET Core Tenant &amp; Commerce Engine)
                   </div>
                   <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
                     Node.js Event-Sourced Services
@@ -618,12 +697,15 @@
 
                 <div class="h-5 w-px bg-slate-700"></div>
 
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
-                    Relational &amp; Tenant Stores
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-3 py-2.5 text-center text-violet-200">
+                    Elasticsearch Search
                   </div>
-                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-4 py-2.5 text-center text-violet-200">
-                    Elasticsearch Index Layer
+                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-3 py-2.5 text-center text-sky-200">
+                    Relational Tenant DB
+                  </div>
+                  <div class="rounded-lg border border-rose-500/60 bg-rose-950/55 px-3 py-2.5 text-center text-rose-100 font-medium">
+                    External Services (Payment / Gateways)
                   </div>
                 </div>
               </div>
@@ -784,7 +866,7 @@
           <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Databases &amp; Cloud</h3>
             <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
-              SQL Server, MySQL, MongoDB, Elasticsearch, Azure, AWS, GCP, Docker, Azure DevOps
+              SQL Server, MySQL, MongoDB, Redis, Elasticsearch, Azure, AWS, GCP, Docker, Azure DevOps
             </p>
           </div>
         </div>
@@ -876,6 +958,42 @@
           btn.textContent = original;
           btn.classList.remove('text-brandDark', 'font-semibold');
         }, 2000);
+      });
+    }
+    const cleanLayerDetails = {
+      presentation: {
+        badge: 'Presentation',
+        title: 'Presentation & Delivery Layer',
+        desc: 'Translates HTTP requests, SwaggerUI contracts, and Angular MFE calls into application commands/queries while enforcing auth and tenant context boundaries.'
+      },
+      application: {
+        badge: 'Application',
+        title: 'Application & Use Case Layer',
+        desc: 'Coordinates CQRS command/query handlers, validation pipelines, transaction boundaries, and port interfaces for persistence, RAG retrieval, and MCP tools.'
+      },
+      domain: {
+        badge: 'Domain Core',
+        title: 'Domain Core Layer',
+        desc: 'Holds pure business entities, aggregates, value objects, domain events, and invariants with zero dependencies on EF Core, HTTP frameworks, or AI SDKs.'
+      },
+      infrastructure: {
+        badge: 'Infrastructure',
+        title: 'Infrastructure & Adapters Layer',
+        desc: 'Implements inner ports using SQL/EF Core, Redis caching/locks, Elasticsearch, vector stores, LLM/MCP clients, and Azure App Services / DevOps.'
+      }
+    };
+
+    function inspectCleanLayer(layerKey) {
+      const info = cleanLayerDetails[layerKey];
+      if (!info) return;
+      document.getElementById('clean-layer-badge').textContent = info.badge;
+      document.getElementById('clean-layer-title').textContent = info.title;
+      document.getElementById('clean-layer-desc').textContent = info.desc;
+
+      document.querySelectorAll('.clean-layer-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-clean-layer') === layerKey;
+        btn.classList.toggle('ring-2', isSelected);
+        btn.classList.toggle('ring-sky-400/70', isSelected);
       });
     }
   </script>
