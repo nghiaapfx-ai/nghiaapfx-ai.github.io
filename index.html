@@ -95,7 +95,7 @@
             </h1>
 
             <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed">
-              I’m <strong class="font-semibold text-ink">Ngo Minh Nghia</strong>. I design and ship distributed systems and enterprise AI platforms across <strong class="font-semibold text-ink">.NET Core, Angular Micro-Frontends, and grounded RAG / vector search / AI agents / MCP</strong>, alongside <strong class="font-semibold text-ink">Golang CQRS/Mediator workflows</strong> and <strong class="font-semibold text-ink">.NET Core / Node.js multi-tenant SaaS &amp; Event Sourcing</strong>.
+              I’m <strong class="font-semibold text-ink">Ngo Minh Nghia</strong>. I design and ship distributed systems and enterprise AI platforms across <strong class="font-semibold text-ink">.NET Core (Clean Architecture, DDD &amp; CQRS), Angular Micro-Frontends, and grounded RAG / vector search / AI agents / MCP</strong>, alongside <strong class="font-semibold text-ink">Golang CQRS/Mediator workflows</strong> and <strong class="font-semibold text-ink">.NET Core / Node.js multi-tenant SaaS &amp; Event Sourcing</strong>.
             </p>
 
             <div class="mt-9 flex flex-wrap items-center gap-3.5">
@@ -134,7 +134,7 @@
                   onclick="switchArchWorkflow('cqrs')"
                   class="arch-tab rounded-lg px-2 py-1.5 font-semibold bg-white text-ink shadow-xs border border-line transition cursor-pointer"
                 >
-                  DDD / CQRS
+                  Clean / CQRS
                 </button>
                 <button
                   type="button"
@@ -418,9 +418,66 @@
               </div>
             </div>
 
+            <!-- Clean Architecture Layer & Dependency Rule Model -->
+            <div class="mt-6 rounded-xl border border-slate-200 bg-subtle/80 p-5 font-mono text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-line">
+                <span class="font-semibold text-ink">Clean Architecture Model (Inward Dependency Rule)</span>
+                <span class="text-[11px] text-brandDark">Domain Core Isolated from Frameworks &amp; AI/DB</span>
+              </div>
+
+              <div class="mt-4 grid gap-3 lg:grid-cols-12 lg:items-center">
+                <div class="lg:col-span-8 space-y-2.5">
+                  <div class="rounded-lg border border-sky-200 bg-white p-3">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
+                      <span>Outer Layer • Presentation &amp; Delivery</span>
+                      <span>HTTP / SwaggerUI / Angular MFE</span>
+                    </div>
+                    <div class="text-ink font-medium">Controllers, DTOs, View Models &amp; Auth/Tenant Middleware</div>
+                  </div>
+
+                  <div class="rounded-lg border border-sky-200 bg-white p-3 ml-0 sm:ml-4">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
+                      <span>Application Layer • Use Cases &amp; Orchestration</span>
+                      <span>CQRS Commands / Queries / Ports</span>
+                    </div>
+                    <div class="text-ink font-medium">Handlers, Validators, Pipelines, RAG &amp; MCP Interfaces</div>
+                  </div>
+
+                  <div class="rounded-lg border border-emerald-300 bg-emerald-50/80 p-3 ml-0 sm:ml-8">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-emerald-900 mb-1">
+                      <span>Enterprise Core • Domain Layer</span>
+                      <span>Zero Framework / DB Coupling</span>
+                    </div>
+                    <div class="text-ink font-semibold">Entities, Aggregates, Value Objects, Domain Events &amp; Business Rules</div>
+                  </div>
+
+                  <div class="rounded-lg border border-violet-200 bg-white p-3">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-violet-900 mb-1">
+                      <span>Outer Layer • Infrastructure &amp; Adapters</span>
+                      <span>Implements Inner Ports</span>
+                    </div>
+                    <div class="text-slate-700 font-medium">EF Core / SQL / Elastic, Vector Store, LLM / MCP Clients, Azure Services</div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-4 rounded-xl border border-line bg-white p-4 text-slate-700 space-y-2.5 leading-relaxed">
+                  <div class="text-[11px] font-semibold uppercase tracking-wider text-ink">Dependency Invariants</div>
+                  <p class="text-[11px] text-muted">
+                    <strong class="text-ink">1. Inward Only:</strong> Presentation, Application, and Infrastructure point inward toward Domain; Domain never imports ORM, HTTP, or AI SDKs.
+                  </p>
+                  <p class="text-[11px] text-muted">
+                    <strong class="text-ink">2. Dependency Inversion:</strong> Application defines repository, vector retrieval, and MCP tool ports; Infrastructure supplies concrete adapters.
+                  </p>
+                  <p class="text-[11px] text-muted">
+                    <strong class="text-ink">3. Testability:</strong> Domain invariants and CQRS handlers can be unit-tested cleanly without spinning up databases or external models.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 text-xs text-slate-700 leading-relaxed">
               <span class="font-mono font-semibold text-amber-900">Key Trade-Off:</span>
-              <span>Runtime Module Federation and MCP tool boundaries add cross-module contract discipline and retrieval latency overhead, traded deliberately for independent team releases and verifiable domain grounding.</span>
+              <span>Clean Architecture layers, DTO mappings, and port/adapter abstractions add upfront boilerplate compared to direct CRUD controllers, traded deliberately for domain isolation, testability, and swapping infrastructure/AI providers cleanly.</span>
             </div>
           </article>
 
@@ -699,7 +756,7 @@
           <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
             <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Architecture &amp; Patterns</h3>
             <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
-              Microservices, Domain-Driven Design, CQRS, Event-Driven Architecture, Event Sourcing, Multi-Tenant SaaS
+              Clean Architecture, Microservices, Domain-Driven Design, CQRS, Event-Driven Architecture, Event Sourcing, Multi-Tenant SaaS
             </p>
           </div>
 
