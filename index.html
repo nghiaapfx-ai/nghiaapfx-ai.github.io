@@ -4,22 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ngo Minh Nghia — Systems Architecture &amp; Engineering Portfolio</title>
-  <meta name="description" content="Architecture & Engineering Portfolio of Ngo Minh Nghia — Lead & Principal Software Engineer specializing in .NET Core, Microservices, DDD, CQRS, Multi-Tenant SaaS, and Applied AI (RAG, MCP, Agents)." />
+  <meta name="description" content="Systems Architecture & Engineering Portfolio of Ngo Minh Nghia — Software Engineer specializing in .NET Core, Golang, Microservices, DDD, CQRS, Multi-Tenant SaaS, Micro-Frontends, and Applied AI (RAG, Vector Search, AI Agents, MCP)." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            canvas: '#090d16',
-            surface: '#111827',
-            surfaceHover: '#162033',
-            borderline: '#1f2937',
-            accent: '#38bdf8',
+            ink: '#0f172a',
+            muted: '#475569',
+            subtle: '#f8fafc',
+            line: '#e2e8f0',
+            brand: '#0284c7',
+            brandDark: '#0369a1',
           },
           fontFamily: {
             sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          backgroundImage: {
+            'grid-pattern': "radial-gradient(#cbd5e1 1px, transparent 1px)",
+          },
+          backgroundSize: {
+            'grid-size': '24px 24px',
           },
         },
       },
@@ -27,37 +34,40 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 </head>
-<body class="bg-canvas text-slate-200 antialiased selection:bg-accent/20 selection:text-accent">
+<body id="top" class="bg-white text-ink antialiased selection:bg-sky-100 selection:text-brandDark">
 
   <!-- Sticky Navigation -->
-  <header class="sticky top-0 z-50 border-b border-borderline/80 bg-canvas/85 backdrop-blur-md">
+  <header class="sticky top-0 z-50 border-b border-line/80 bg-white/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-      <a href="#" class="font-mono text-sm font-semibold tracking-tight text-white hover:text-accent transition">
-        nghia.ngo<span class="text-accent">.dev</span>
+      <a href="#top" class="flex items-center gap-2.5 font-mono text-sm font-semibold tracking-tight text-ink hover:text-brand transition">
+        <span class="flex h-6 w-6 items-center justify-center rounded bg-ink text-[11px] font-bold text-white">N</span>
+        <span>Ngo Minh Nghia</span>
       </a>
-      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
-        <a href="#pillars" class="hover:text-white transition">Architecture Pillars</a>
-        <a href="#deep-dives" class="hover:text-white transition">Architecture Deep Dives</a>
-        <a href="#showcase" class="hover:text-white transition">Code &amp; Demos</a>
-        <a href="#skills" class="hover:text-white transition">Tech Stack</a>
-        <a href="#contact" class="hover:text-white transition">Contact</a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-muted">
+        <a href="#pillars" class="hover:text-ink transition">Focus</a>
+        <a href="#deep-dives" class="hover:text-ink transition">Architecture</a>
+        <a href="#showcase" class="hover:text-ink transition">Projects</a>
+        <a href="#skills" class="hover:text-ink transition">Capabilities</a>
+        <a href="#contact" class="hover:text-ink transition">Contact</a>
       </nav>
-      <div class="flex items-center gap-3">
+
+      <div class="flex items-center gap-2.5">
         <a
-          href="https://www.linkedin.com/in/nghiango"
+          href="./assets/NghiaNgo_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="hidden sm:inline-block font-mono text-xs text-slate-400 hover:text-white transition"
+          class="hidden sm:inline-flex items-center rounded-lg border border-line bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-slate-300 hover:bg-subtle transition"
         >
-          LinkedIn ↗
+          Resume (PDF) ↗
         </a>
         <a
           href="https://github.com/nghiaapfx-ai"
           target="_blank"
           rel="noopener noreferrer"
-          class="rounded-md border border-borderline bg-surface px-3.5 py-1.5 font-mono text-xs text-slate-200 hover:border-accent hover:text-accent transition"
+          class="inline-flex items-center rounded-lg bg-ink px-3.5 py-1.5 font-mono text-xs font-medium text-white hover:bg-slate-800 transition shadow-sm"
         >
           GitHub ↗
         </a>
@@ -65,386 +75,701 @@
     </div>
   </header>
 
-  <main class="mx-auto max-w-5xl px-6">
+  <main>
 
-    <!-- Hero Section -->
-    <section class="py-20 sm:py-24 border-b border-borderline">
-      <div class="inline-flex items-center gap-2 rounded-full border border-borderline bg-surface px-3.5 py-1 font-mono text-xs text-accent mb-6">
-        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
-        <span>Lead &amp; Principal Software Engineer • 12+ Years Experience</span>
-      </div>
+    <!-- Editorial Split Hero with Subtle Architectural Blueprint Visual -->
+    <section class="relative overflow-hidden border-b border-line bg-gradient-to-b from-slate-50/90 via-white to-white">
+      <div class="pointer-events-none absolute inset-0 bg-grid-pattern bg-grid-size opacity-45 [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
 
-      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl">
-        Ngo Minh Nghia — Architecting Distributed Systems, Multi-Tenant SaaS &amp; Enterprise AI.
-      </h1>
+      <div class="relative mx-auto max-w-5xl px-6 py-20 sm:py-28">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-center">
+          <!-- Left: Strong Editorial Statement (7 cols) -->
+          <div class="lg:col-span-7">
+            <div class="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50/90 px-3.5 py-1 font-mono text-xs font-medium text-brandDark mb-6">
+              <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+              <span>Systems Architecture &amp; Distributed Engineering</span>
+            </div>
 
-      <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-        Engineering portfolio focused on <strong class="text-slate-200 font-medium">system design, architectural trade-offs, and hands-on implementation</strong> across <strong class="text-slate-200 font-medium">.NET Core, Microservices, DDD, CQRS, Event Sourcing</strong>, and production <strong class="text-slate-200 font-medium">RAG / Vector Search / MCP</strong> workflows.
-      </p>
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-ink leading-[1.12]">
+              Architecting Scalable Cloud, Multi-Tenant SaaS &amp; <span class="bg-gradient-to-r from-brandDark to-sky-500 bg-clip-text text-transparent">Enterprise AI.</span>
+            </h1>
 
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a
-          href="#deep-dives"
-          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-300 transition shadow-sm"
-        >
-          Architecture Deep Dives
-        </a>
-        <a
-          href="./assets/NghiaNgo_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="rounded-lg border border-borderline bg-surface px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-surfaceHover transition"
-        >
-          Full Resume (PDF) ↗
-        </a>
-        <a
-          href="mailto:nghiaapfx@yahoo.com"
-          class="px-3 py-2.5 font-mono text-xs text-slate-400 hover:text-accent transition"
-        >
-          nghiaapfx@yahoo.com
-        </a>
-      </div>
-
-      <!-- Architecture & Experience Highlights -->
-      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-borderline/60">
-        <div>
-          <div class="font-mono text-2xl font-bold text-white">12+ Yrs</div>
-          <div class="mt-1 text-xs text-slate-400">Enterprise &amp; Cloud Delivery</div>
-        </div>
-        <div>
-          <div class="font-mono text-2xl font-bold text-white">DDD &amp; CQRS</div>
-          <div class="mt-1 text-xs text-slate-400">Event Sourcing &amp; Microservices</div>
-        </div>
-        <div>
-          <div class="font-mono text-2xl font-bold text-white">Multi-Tenant</div>
-          <div class="mt-1 text-xs text-slate-400">SaaS &amp; Micro-Frontend Systems</div>
-        </div>
-        <div>
-          <div class="font-mono text-2xl font-bold text-white">RAG &amp; MCP</div>
-          <div class="mt-1 text-xs text-slate-400">.NET AI Agents &amp; Vector Search</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Core Engineering Pillars -->
-    <section id="pillars" class="py-16 border-b border-borderline">
-      <div class="mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-accent">How I Architect</p>
-        <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Core Engineering Pillars</h2>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-3">
-        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-xs text-accent mb-3">01 // BACKEND &amp; DISTRIBUTED</div>
-            <h3 class="text-lg font-semibold text-white">Microservices, DDD &amp; CQRS</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Structuring complex domain logic with clean boundaries, asynchronous workflows, Event Sourcing, and high-throughput processing in ASP.NET Core and Golang.
+            <p class="mt-6 text-base sm:text-lg text-muted leading-relaxed">
+              I’m <strong class="font-semibold text-ink">Ngo Minh Nghia</strong>. I design and ship distributed systems and enterprise AI platforms across <strong class="font-semibold text-ink">.NET Core, Angular Micro-Frontends, and grounded RAG / vector search / AI agents / MCP</strong>, alongside <strong class="font-semibold text-ink">Golang CQRS/Mediator workflows</strong> and <strong class="font-semibold text-ink">.NET Core / Node.js multi-tenant SaaS &amp; Event Sourcing</strong>.
             </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">.NET Core</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Golang</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Event Sourcing</span>
-          </div>
-        </div>
 
-        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-xs text-accent mb-3">02 // APPLIED AI IN .NET</div>
-            <h3 class="text-lg font-semibold text-white">RAG, Vector Search &amp; MCP</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Building retrieval-augmented pipelines, semantic search over enterprise documents, AI agents, and Model Context Protocol (MCP) integrations grounded in internal domain context.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">RAG &amp; Embeddings</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">MCP in .NET</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">AI Agents</span>
-          </div>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
-          <div>
-            <div class="font-mono text-xs text-accent mb-3">03 // FULL-STACK &amp; CLOUD OPS</div>
-            <h3 class="text-lg font-semibold text-white">Micro-Frontends &amp; CI/CD</h3>
-            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
-              Decoupling large frontend applications via Angular Module Federation alongside React/Next.js, with automated Azure DevOps delivery, Docker, and cloud deployments.
-            </p>
-          </div>
-          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Module Federation</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Azure DevOps</span>
-            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Docker</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Architecture Deep Dives -->
-    <section id="deep-dives" class="py-16 border-b border-borderline">
-      <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">System Design &amp; Trade-Offs</p>
-          <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Architecture Deep Dives</h2>
-          <p class="mt-2 text-sm text-slate-400">
-            Selected architectural challenges and solutions. For full chronological career history, see the <a href="./assets/NghiaNgo_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Resume (PDF)</a>.
-          </p>
-        </div>
-      </div>
-
-      <div class="space-y-6">
-        <!-- Deep Dive 01 -->
-        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg sm:text-xl font-bold text-white">
-              01 — Real-Time Financial Analytics, Micro-Frontends &amp; .NET RAG/MCP
-            </h3>
-            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
-              .NET Core • Angular 15 • AI
-            </span>
-          </div>
-
-          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
-              <p class="text-slate-400">
-                Deliver real-time portfolio tracking and automated financial reporting for fund managers while modernizing legacy UIs and enabling accurate domain-grounded AI queries.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
-              <p class="text-slate-400">
-                Migrated UI to Micro-Frontends (Angular 15 + Module Federation on Azure App Services) and .NET Core DDD/CQRS APIs; built RAG, vector search, AI agents, and MCP workflows over internal documents.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
-              <p class="text-slate-400">
-                Shorter release cycles via independent frontend modules, stronger domain modularity, automated CI/CD governance in Azure DevOps, and reduced LLM hallucination via grounded retrieval.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Deep Dive 02 -->
-        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg sm:text-xl font-bold text-white">
-              02 — High-Throughput Workflow Engine &amp; Global Data Sync
-            </h3>
-            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
-              Golang • CQRS • GS1 GDSN
-            </span>
-          </div>
-
-          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
-              <p class="text-slate-400">
-                Migrate and scale data synchronization across the GS1 GDSN network while maximizing task execution throughput on cloud infrastructure.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
-              <p class="text-slate-400">
-                Engineered a dedicated workflow processing microservice (<code class="font-mono text-xs text-accent">TacoTruck</code> workflow) in Golang using CQRS and the Mediator pattern, paired with ReactJS/Redux and JWT security.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
-              <p class="text-slate-400">
-                Improved cloud compute efficiency, cleaner separation of read/write concerns, and reliable high-volume synchronization across distributed nodes.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Deep Dive 03 -->
-        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-lg sm:text-xl font-bold text-white">
-              03 — Multi-Tenant SaaS, Event Sourcing &amp; Real-Time Platforms
-            </h3>
-            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
-              .NET Core • Event Sourcing • Node.js
-            </span>
-          </div>
-
-          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
-              <p class="text-slate-400">
-                Build customizable multi-tenant commerce (<code class="font-mono text-xs text-slate-300">Epilog</code>) with secure payments, alongside real-time social, search, and enterprise logistics/payroll systems.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
-              <p class="text-slate-400">
-                Combined .NET Core and Angular for multi-tenant customization with Node.js and Event Sourcing/CQRS; applied Elasticsearch, WebSocket cluster sync, and ASP.NET Core MVC across earlier enterprise platforms.
-              </p>
-            </div>
-            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
-              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
-              <p class="text-slate-400">
-                Full auditability via event streams, multi-tenant extensibility, and proven delivery across high-reliability enterprise domains.
-              </p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Selected Code & Architecture Showcase -->
-    <section id="showcase" class="py-16 border-b border-borderline">
-      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">Repositories &amp; Prototypes</p>
-          <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Selected Code &amp; Architecture Showcase</h2>
-        </div>
-        <a
-          href="https://github.com/nghiaapfx-ai"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-mono text-xs text-accent hover:underline"
-        >
-          All repositories on GitHub ↗
-        </a>
-      </div>
-
-      <div class="grid gap-6 md:grid-cols-2">
-        <article class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs text-accent">.NET Solution</span>
+            <div class="mt-9 flex flex-wrap items-center gap-3.5">
               <a
-                href="https://github.com/nghiaapfx-ai/keyloop-unified-document-viewer"
+                href="#deep-dives"
+                class="rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white hover:bg-brandDark transition shadow-sm"
+              >
+                Explore Architecture Deep Dives
+              </a>
+              <a
+                href="./assets/NghiaNgo_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-mono text-xs text-slate-400 hover:text-white transition"
+                class="rounded-lg border border-line bg-white px-5 py-2.5 text-sm font-medium text-ink hover:border-slate-300 hover:bg-subtle transition"
               >
-                Repository ↗
+                Full Resume (PDF) ↗
               </a>
             </div>
-            <h3 class="mt-2 text-lg font-bold text-white">Unified Document Viewer (.NET)</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Modular .NET backend implementation for unified document viewing and API workflows, structured with clear boundaries and interactive SwaggerUI documentation.
-            </p>
           </div>
-          <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2 font-mono text-xs text-slate-400">
-            <span>C# / .NET</span>
-            <span>•</span>
-            <span>SwaggerUI</span>
-            <span>•</span>
-            <span>Clean Architecture</span>
-          </div>
-        </article>
 
-        <article class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <!-- Right: Interactive Architecture Workflow Switcher Card (5 cols) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.08)] backdrop-blur">
+              <div class="flex items-center justify-between pb-3.5 border-b border-line">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-slate-300"></span>
+                </div>
+                <span class="font-mono text-[11px] font-medium text-muted">system-architecture</span>
+              </div>
+
+              <!-- Workflow Tabs -->
+              <div class="mt-3.5 grid grid-cols-3 gap-1.5 rounded-xl bg-subtle p-1 border border-line font-mono text-[11px]" role="tablist" aria-label="Architecture Workflows">
+                <button
+                  type="button"
+                  data-arch-tab="cqrs"
+                  onclick="switchArchWorkflow('cqrs')"
+                  class="arch-tab rounded-lg px-2 py-1.5 font-semibold bg-white text-ink shadow-xs border border-line transition cursor-pointer"
+                >
+                  DDD / CQRS
+                </button>
+                <button
+                  type="button"
+                  data-arch-tab="rag"
+                  onclick="switchArchWorkflow('rag')"
+                  class="arch-tab rounded-lg px-2 py-1.5 font-medium text-muted hover:text-ink transition cursor-pointer"
+                >
+                  RAG / MCP
+                </button>
+                <button
+                  type="button"
+                  data-arch-tab="mfe"
+                  onclick="switchArchWorkflow('mfe')"
+                  class="arch-tab rounded-lg px-2 py-1.5 font-medium text-muted hover:text-ink transition cursor-pointer"
+                >
+                  Micro-FE
+                </button>
+              </div>
+
+              <!-- Workflow 1: DDD / CQRS & Event Sourcing -->
+              <div id="arch-panel-cqrs" class="arch-panel mt-4 space-y-2.5 font-mono text-xs">
+                <div class="rounded-lg border border-line bg-subtle p-3">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-1">
+                    <span>01. Command &amp; Tenant Gate</span>
+                    <span class="text-brandDark">Auth + Context</span>
+                  </div>
+                  <div class="text-ink font-medium">Client / API GW → Tenant &amp; JWT Guard</div>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 text-[10px] text-slate-400">
+                  <span>↓ Commands (.NET / Go)</span>
+                  <span>•</span>
+                  <span>Queries (Read Model) ↓</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-2.5">
+                    <div class="text-[10px] uppercase tracking-wider text-brandDark mb-1">Write Side</div>
+                    <div class="text-ink font-medium leading-snug">DDD Aggregates<br/><span class="text-[11px] text-muted">Event Store</span></div>
+                  </div>
+                  <div class="rounded-lg border border-line bg-subtle p-2.5">
+                    <div class="text-[10px] uppercase tracking-wider text-muted mb-1">Read Side</div>
+                    <div class="text-ink font-medium leading-snug">Projections<br/><span class="text-[11px] text-muted">SQL / Elastic</span></div>
+                  </div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Domain Events &amp; Async Workers ↓</div>
+
+                <div class="rounded-lg border border-line bg-white p-2.5 flex items-center justify-between">
+                  <span class="text-ink font-medium">Event Bus &amp; Background Sync</span>
+                  <span class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">.NET / Golang</span>
+                </div>
+              </div>
+
+              <!-- Workflow 2: Grounded RAG, Vector Search & MCP -->
+              <div id="arch-panel-rag" class="arch-panel hidden mt-4 space-y-2.5 font-mono text-xs">
+                <div class="rounded-lg border border-line bg-subtle p-3">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-1">
+                    <span>01. Ingestion &amp; Indexing</span>
+                    <span class="text-brandDark">Tenant Scoped</span>
+                  </div>
+                  <div class="text-ink font-medium">Enterprise Docs &amp; Domain Data → Chunks &amp; Embeddings</div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Query + Metadata Filter ↓</div>
+
+                <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-3">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
+                    <span>02. Hybrid Retrieval &amp; MCP Tools</span>
+                    <span>.NET Orchestrator</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 mt-1">
+                    <span class="rounded bg-white px-2 py-0.5 border border-sky-200 text-ink">Vector + Keyword</span>
+                    <span class="rounded bg-white px-2 py-0.5 border border-sky-200 text-ink">MCP Tool Connectors</span>
+                  </div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Grounded Context + Guardrails ↓</div>
+
+                <div class="rounded-lg border border-line bg-white p-2.5 flex items-center justify-between">
+                  <span class="text-ink font-medium">AI Agent Response &amp; Citations</span>
+                  <span class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">Low Hallucination</span>
+                </div>
+              </div>
+
+              <!-- Workflow 3: Micro-Frontends & Cloud Delivery -->
+              <div id="arch-panel-mfe" class="arch-panel hidden mt-4 space-y-2.5 font-mono text-xs">
+                <div class="rounded-lg border border-line bg-subtle p-3">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-1">
+                    <span>01. Shell &amp; Remote Composition</span>
+                    <span class="text-brandDark">Runtime Fed.</span>
+                  </div>
+                  <div class="text-ink font-medium">Angular Shell ↔ Domain Micro-Frontends &amp; React/Next</div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Shared Contracts &amp; BFF / APIs ↓</div>
+
+                <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-3">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
+                    <span>02. Independent Release</span>
+                    <span>Module Federation</span>
+                  </div>
+                  <div class="text-ink font-medium leading-snug">Isolated domain builds deployed without full-monolith lockstep</div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ CI/CD Pipelines &amp; Cloud Hosting ↓</div>
+
+                <div class="rounded-lg border border-line bg-white p-2.5 flex items-center justify-between">
+                  <span class="text-ink font-medium">Azure DevOps, Docker &amp; App Services</span>
+                  <span class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">Automated</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mx-auto max-w-5xl px-6">
+
+      <!-- Core Engineering Pillars -->
+      <section id="pillars" class="py-20 border-b border-line">
+        <div class="mb-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand">Architectural Philosophy</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">Core Engineering Pillars</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <div class="group rounded-2xl border border-line bg-subtle/70 p-7 hover:border-sky-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono text-xs font-semibold text-brandDark mb-4">
+                DISTRIBUTED SYSTEMS
+              </div>
+              <h3 class="text-lg font-bold text-ink group-hover:text-brandDark transition">Microservices, DDD &amp; CQRS</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Structuring complex business domains with explicit boundaries, asynchronous event-driven workflows, Event Sourcing, and high-throughput execution in ASP.NET Core and Golang.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700">
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">.NET Core</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Golang</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Event Sourcing</span>
+            </div>
+          </div>
+
+          <div class="group rounded-2xl border border-line bg-subtle/70 p-7 hover:border-sky-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono text-xs font-semibold text-brandDark mb-4">
+                ENTERPRISE AI SYSTEMS
+              </div>
+              <h3 class="text-lg font-bold text-ink group-hover:text-brandDark transition">RAG, Vector Search &amp; MCP</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Integrating retrieval-augmented pipelines, semantic search over enterprise documents, AI agents, and Model Context Protocol (MCP) grounded in internal domain data.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700">
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">RAG &amp; Embeddings</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">MCP in .NET</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">AI Agents</span>
+            </div>
+          </div>
+
+          <div class="group rounded-2xl border border-line bg-subtle/70 p-7 hover:border-sky-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="inline-flex items-center justify-center rounded-lg bg-sky-50 border border-sky-200 px-2.5 py-1 font-mono text-xs font-semibold text-brandDark mb-4">
+                FRONTEND &amp; CLOUD
+              </div>
+              <h3 class="text-lg font-bold text-ink group-hover:text-brandDark transition">Micro-Frontends &amp; CI/CD</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Decoupling large-scale frontend platforms via Angular Module Federation alongside React and Next.js, backed by automated Azure DevOps pipelines and cloud infrastructure.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line/80 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-700">
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Module Federation</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Azure DevOps</span>
+              <span class="rounded-md bg-white px-2.5 py-1 border border-line">Docker</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Deep Dives -->
+      <section id="deep-dives" class="py-20 border-b border-line">
+        <div class="mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs text-accent">Architecture Focus</span>
-              <a
-                href="https://github.com/nghiaapfx-ai"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="font-mono text-xs text-slate-400 hover:text-white transition"
-              >
-                GitHub Profile ↗
-              </a>
-            </div>
-            <h3 class="mt-2 text-lg font-bold text-white">Multi-Tenant SaaS &amp; .NET RAG / MCP</h3>
-            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-              Practical design patterns for tenant context handling, semantic vector search, AI agents, and MCP integration inside enterprise .NET applications.
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand">System Design &amp; Trade-Offs</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">Architecture Deep Dives</h2>
+            <p class="mt-2.5 text-sm text-muted">
+              Production architectures organized by era and system scope. Full career timeline is in the <a href="./assets/NghiaNgo_Resume.pdf" target="_blank" rel="noopener noreferrer" class="font-medium text-brand hover:underline">Resume (PDF)</a>.
             </p>
           </div>
-          <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2 font-mono text-xs text-slate-400">
-            <span>Multi-Tenant</span>
-            <span>•</span>
-            <span>RAG &amp; Vector Search</span>
-            <span>•</span>
-            <span>MCP &amp; Agents</span>
+        </div>
+
+        <div class="space-y-10">
+          <!-- Deep Dive 01 -->
+          <article class="rounded-2xl border border-line bg-white p-7 sm:p-9 shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-slate-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-xs font-bold text-white">01</span>
+                <h3 class="text-lg sm:text-xl font-bold text-ink">
+                  Real-Time Financial Analytics, Micro-Frontends &amp; .NET RAG/MCP
+                </h3>
+              </div>
+              <span class="font-mono text-xs font-medium text-brandDark bg-sky-50 px-3 py-1 rounded-md border border-sky-200">
+                .NET Core • Angular 15 • RAG &amp; MCP
+              </span>
+            </div>
+
+            <!-- Node Topology Diagram -->
+            <div class="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 sm:p-6 font-mono text-xs text-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pb-4 border-b border-slate-800/90">
+                <span>System Architecture</span>
+                <span class="text-sky-400">Micro-FE + DDD/CQRS + RAG/MCP</span>
+              </div>
+
+              <div class="mt-5 flex flex-col items-center">
+                <div class="w-full max-w-md rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
+                  Angular 15 Micro-Frontends (Module Federation)
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
+                    .NET Core DDD / CQRS APIs
+                  </div>
+                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
+                    AI Agents &amp; MCP Orchestrator
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="w-full max-w-md rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                  Vector Search &amp; Embeddings (Tenant Scoped)
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
+                    Portfolio &amp; Analytics DB
+                  </div>
+                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-4 py-2.5 text-center text-violet-200">
+                    Enterprise Document Store
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="w-full max-w-md rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                  Azure App Services &amp; Azure DevOps CI/CD
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-5 md:grid-cols-3 text-sm leading-relaxed">
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Context &amp; Challenge</div>
+                <p class="text-muted">
+                  Deliver real-time financial analytics and automated reporting for fund managers while modernizing UI delivery and grounding AI workflows in enterprise documents.
+                </p>
+              </div>
+              <div class="rounded-xl bg-sky-50/50 border border-sky-200/80 p-4">
+                <div class="font-mono text-xs font-semibold text-brandDark mb-2">Architectural Decisions</div>
+                <p class="text-slate-700">
+                  Adopted Angular 15 Module Federation micro-frontends on Azure App Services, .NET Core DDD/CQRS APIs, and RAG, vector search, AI agents, and MCP over internal knowledge bases.
+                </p>
+              </div>
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Engineering Impact</div>
+                <p class="text-muted">
+                  Independent frontend releases, modular domain services, Azure DevOps CI/CD automation, and more reliable, grounded AI answers over financial/domain data.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 text-xs text-slate-700 leading-relaxed">
+              <span class="font-mono font-semibold text-amber-900">Key Trade-Off:</span>
+              <span>Runtime Module Federation and MCP tool boundaries add cross-module contract discipline and retrieval latency overhead, traded deliberately for independent team releases and verifiable domain grounding.</span>
+            </div>
+          </article>
+
+          <!-- Deep Dive 02 -->
+          <article class="rounded-2xl border border-line bg-white p-7 sm:p-9 shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-slate-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-xs font-bold text-white">02</span>
+                <h3 class="text-lg sm:text-xl font-bold text-ink">
+                  High-Throughput Workflow Engine &amp; Global Data Sync
+                </h3>
+              </div>
+              <span class="font-mono text-xs font-medium text-brandDark bg-sky-50 px-3 py-1 rounded-md border border-sky-200">
+                Golang • CQRS • GS1 GDSN
+              </span>
+            </div>
+
+            <!-- Node Topology Diagram -->
+            <div class="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 sm:p-6 font-mono text-xs text-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pb-4 border-b border-slate-800/90">
+                <span>Workflow &amp; Sync Architecture</span>
+                <span class="text-sky-400">Golang CQRS + Mediator</span>
+              </div>
+
+              <div class="mt-5 flex flex-col items-center">
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
+                    ReactJS / Redux Client
+                  </div>
+                  <div class="rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
+                    GS1 GDSN Sync Triggers
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="w-full max-w-md rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
+                  JWT Auth &amp; Command / Query Dispatcher
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                    Golang TacoTruck Workflow Engine
+                  </div>
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                    CQRS + Mediator Handlers
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="w-full max-w-md rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
+                  Cloud Sync Queue &amp; State Persistence
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-5 md:grid-cols-3 text-sm leading-relaxed">
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Context &amp; Challenge</div>
+                <p class="text-muted">
+                  Migrate and scale product/data synchronization across the GS1 GDSN network while increasing task execution throughput on cloud infrastructure.
+                </p>
+              </div>
+              <div class="rounded-xl bg-sky-50/50 border border-sky-200/80 p-4">
+                <div class="font-mono text-xs font-semibold text-brandDark mb-2">Architectural Decisions</div>
+                <p class="text-slate-700">
+                  Built a dedicated workflow processing microservice (<code class="font-mono text-xs text-brandDark bg-white px-1.5 py-0.5 rounded border border-sky-200">TacoTruck</code>) in Golang using CQRS and the Mediator pattern, paired with ReactJS/Redux and JWT authentication.
+                </p>
+              </div>
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Engineering Impact</div>
+                <p class="text-muted">
+                  Higher cloud task throughput, explicit command/query separation, and dependable distributed data synchronization.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 text-xs text-slate-700 leading-relaxed">
+              <span class="font-mono font-semibold text-amber-900">Key Trade-Off:</span>
+              <span>Isolating workflow execution in Golang with CQRS/Mediator introduces explicit message and handler indirection in exchange for lightweight concurrency and sustained sync throughput.</span>
+            </div>
+          </article>
+
+          <!-- Deep Dive 03 -->
+          <article class="rounded-2xl border border-line bg-white p-7 sm:p-9 shadow-[0_2px_10px_rgba(15,23,42,0.03)] hover:border-slate-300 transition">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-line">
+              <div class="flex items-center gap-3">
+                <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-mono text-xs font-bold text-white">03</span>
+                <h3 class="text-lg sm:text-xl font-bold text-ink">
+                  Multi-Tenant SaaS, Event Sourcing &amp; Enterprise Platforms
+                </h3>
+              </div>
+              <span class="font-mono text-xs font-medium text-brandDark bg-sky-50 px-3 py-1 rounded-md border border-sky-200">
+                .NET Core • Event Sourcing • Node.js
+              </span>
+            </div>
+
+            <!-- Node Topology Diagram -->
+            <div class="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 sm:p-6 font-mono text-xs text-slate-100">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pb-4 border-b border-slate-800/90">
+                <span>Multi-Tenant &amp; Event-Sourced Flow</span>
+                <span class="text-sky-400">.NET Core + Event Sourcing + Node.js</span>
+              </div>
+
+              <div class="mt-5 flex flex-col items-center">
+                <div class="w-full max-w-md rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
+                  Angular Multi-Tenant Apps &amp; Web / Mobile Clients
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
+                    .NET Core Tenant &amp; Commerce APIs
+                  </div>
+                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
+                    Node.js Event-Sourced Services
+                  </div>
+                </div>
+
+                <div class="grid w-full max-w-xl grid-cols-2">
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                </div>
+
+                <div class="w-full max-w-md rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
+                  Event Stream / CQRS Projections &amp; WebSockets
+                </div>
+
+                <div class="h-5 w-px bg-slate-700"></div>
+
+                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-4 py-2.5 text-center text-sky-200">
+                    Relational &amp; Tenant Stores
+                  </div>
+                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-4 py-2.5 text-center text-violet-200">
+                    Elasticsearch Index Layer
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 grid gap-5 md:grid-cols-3 text-sm leading-relaxed">
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Context &amp; Challenge</div>
+                <p class="text-muted">
+                  Deliver customizable multi-tenant commerce (<code class="font-mono text-xs text-ink bg-white px-1.5 py-0.5 rounded border border-line">Epilog</code>) with payment integration, real-time social/search features, and logistics/payroll platforms.
+                </p>
+              </div>
+              <div class="rounded-xl bg-sky-50/50 border border-sky-200/80 p-4">
+                <div class="font-mono text-xs font-semibold text-brandDark mb-2">Architectural Decisions</div>
+                <p class="text-slate-700">
+                  Combined .NET Core and Angular for multi-tenant customization with Node.js and Event Sourcing/CQRS, plus Elasticsearch, WebSocket cluster sync, and ASP.NET Core MVC across earlier enterprise systems.
+                </p>
+              </div>
+              <div class="rounded-xl bg-subtle border border-line/80 p-4">
+                <div class="font-mono text-xs font-semibold text-ink mb-2">Engineering Impact</div>
+                <p class="text-muted">
+                  Auditable event histories, multi-tenant flexibility, and production reliability across commerce, real-time, and enterprise operations.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl border border-amber-200/80 bg-amber-50/50 px-4 py-3 text-xs text-slate-700 leading-relaxed">
+              <span class="font-mono font-semibold text-amber-900">Key Trade-Off:</span>
+              <span>Event Sourcing and projection synchronization add eventual consistency and schema evolution care, balanced by full state auditability and tenant-specific extensibility.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Selected Code & Architecture Showcase -->
+      <section id="showcase" class="py-20 border-b border-line">
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand">Repositories &amp; Prototypes</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">Selected Code &amp; Architecture Showcase</h2>
           </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- Technical Skills Matrix -->
-    <section id="skills" class="py-16 border-b border-borderline">
-      <div class="mb-10">
-        <p class="font-mono text-xs uppercase tracking-widest text-accent">Technical Stack</p>
-        <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Skills &amp; Ecosystem</h2>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Languages</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            C#, TypeScript, JavaScript, Golang
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Architecture &amp; Patterns</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            Microservices, Domain-Driven Design, CQRS, Event-Driven Architecture, Event Sourcing, Multi-Tenant SaaS
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">AI Integration</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            LLM Orchestration, RAG, Vector Search &amp; Embeddings, AI Agents, Model Context Protocol (MCP) in .NET, Prompt &amp; Context Management
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Backend &amp; Real-Time</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            ASP.NET Core, Node.js, NestJS, Express.js, SignalR, WebSockets, Entity Framework
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Frontend &amp; UI</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            Angular (Module Federation), Next.js, ReactJS, Redux, Tailwind CSS, Material UI, PrimeNG
-          </p>
-        </div>
-
-        <div class="rounded-xl border border-borderline bg-surface p-5">
-          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Databases &amp; Cloud</h3>
-          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
-            SQL Server, MySQL, MongoDB, Elasticsearch, Azure, AWS, GCP, Docker, Azure DevOps
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Footer -->
-    <footer id="contact" class="py-16">
-      <div class="rounded-2xl border border-borderline bg-surface p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
-        <div class="max-w-xl">
-          <p class="font-mono text-xs uppercase tracking-widest text-accent">Get In Touch</p>
-          <h2 class="mt-2 text-2xl font-bold text-white">Architecture &amp; Senior Engineering Inquiries</h2>
-          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
-            Ho Chi Minh City, Vietnam • B.Sc. in Computer &amp; Information Sciences, Can Tho University.
-          </p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row md:flex-col gap-3 font-mono text-xs shrink-0">
           <a
-            href="mailto:nghiaapfx@yahoo.com"
-            class="rounded-lg bg-accent px-5 py-2.5 text-center font-semibold text-slate-950 hover:bg-sky-300 transition"
+            href="https://github.com/nghiaapfx-ai"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-mono text-xs font-medium text-brand hover:underline"
           >
-            nghiaapfx@yahoo.com
+            All repositories on GitHub ↗
           </a>
-          <div class="flex gap-3">
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-2">
+          <article class="group rounded-2xl border border-line bg-subtle/70 p-7 hover:border-sky-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-brand">.NET Solution</span>
+                <a
+                  href="https://github.com/nghiaapfx-ai/keyloop-unified-document-viewer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs font-medium text-muted group-hover:text-brandDark transition"
+                >
+                  View Repository ↗
+                </a>
+              </div>
+              <h3 class="mt-2.5 text-lg font-bold text-ink">Unified Document Viewer (.NET)</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Modular .NET backend implementation for unified document viewing and API workflows, structured with clear domain boundaries and interactive SwaggerUI documentation.
+              </p>
+              <p class="mt-3 rounded-lg border border-line/90 bg-white/80 px-3 py-2 font-mono text-[11px] text-slate-700">
+                <span class="font-semibold text-ink">Design Note:</span> Decouples viewer orchestration from provider specifics with explicit API contracts and SwaggerUI exploration.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2 font-mono text-xs text-muted">
+              <span>C# / .NET</span>
+              <span>•</span>
+              <span>SwaggerUI</span>
+              <span>•</span>
+              <span>Clean Architecture</span>
+            </div>
+          </article>
+
+          <article class="group rounded-2xl border border-line bg-subtle/70 p-7 hover:border-sky-300 hover:bg-white hover:shadow-md transition-all duration-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-xs font-semibold text-brand">Architecture Focus</span>
+                <a
+                  href="https://github.com/nghiaapfx-ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-xs font-medium text-muted group-hover:text-brandDark transition"
+                >
+                  GitHub Profile ↗
+                </a>
+              </div>
+              <h3 class="mt-2.5 text-lg font-bold text-ink">Multi-Tenant SaaS &amp; .NET RAG / MCP</h3>
+              <p class="mt-3 text-sm text-muted leading-relaxed">
+                Practical design patterns for tenant context correlation, semantic vector search, AI agents, and Model Context Protocol (MCP) integration inside enterprise .NET applications.
+              </p>
+              <p class="mt-3 rounded-lg border border-line/90 bg-white/80 px-3 py-2 font-mono text-[11px] text-slate-700">
+                <span class="font-semibold text-ink">Design Note:</span> Enforces tenant isolation across retrieval and tool invocations so agents only reason over authorized context.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-line flex flex-wrap gap-2 font-mono text-xs text-muted">
+              <span>Multi-Tenant</span>
+              <span>•</span>
+              <span>RAG &amp; Vector Search</span>
+              <span>•</span>
+              <span>MCP &amp; Agents</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Technical Skills Matrix -->
+      <section id="skills" class="py-20 border-b border-line">
+        <div class="mb-12">
+          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand">Technical Stack</p>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">Skills &amp; Ecosystem</h2>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Languages</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              C#, TypeScript, JavaScript, Golang
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Architecture &amp; Patterns</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              Microservices, Domain-Driven Design, CQRS, Event-Driven Architecture, Event Sourcing, Multi-Tenant SaaS
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">AI Integration</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              LLM Orchestration, RAG, Vector Search &amp; Embeddings, AI Agents, Model Context Protocol (MCP) in .NET, Prompt &amp; Context Management
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Backend &amp; Real-Time</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              ASP.NET Core, Node.js, NestJS, Express.js, SignalR, WebSockets, Entity Framework
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Frontend &amp; UI</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              Angular (Module Federation), Next.js, ReactJS, Redux, Tailwind CSS, Material UI, PrimeNG
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-line bg-white p-5 hover:border-slate-300 transition">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-brand">Databases &amp; Cloud</h3>
+            <p class="mt-2.5 text-sm text-slate-700 leading-relaxed">
+              SQL Server, MySQL, MongoDB, Elasticsearch, Azure, AWS, GCP, Docker, Azure DevOps
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Contact & Minimalist Footer (Portfolio-first, single-row links) -->
+      <footer id="contact" class="py-16">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 pb-12 border-b border-line">
+          <div class="max-w-lg">
+            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-brand">Connect</p>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold tracking-tight text-ink">
+              Let’s connect on systems architecture &amp; engineering.
+            </h2>
+            <p class="mt-2.5 text-sm text-muted leading-relaxed">
+              Happy to exchange ideas on distributed systems, .NET architecture, and applied enterprise AI.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 font-mono text-xs shrink-0">
+            <div class="inline-flex items-center rounded-lg border border-line bg-subtle overflow-hidden">
+              <a
+                href="mailto:nghiaapfx@yahoo.com"
+                class="px-3.5 py-2.5 font-medium text-ink hover:bg-slate-100 transition"
+              >
+                nghiaapfx@yahoo.com
+              </a>
+              <button
+                type="button"
+                onclick="copyEmail(this)"
+                title="Copy email address"
+                class="border-l border-line px-2.5 py-2.5 text-muted hover:text-ink hover:bg-slate-100 transition cursor-pointer"
+              >
+                Copy
+              </button>
+            </div>
             <a
               href="https://www.linkedin.com/in/nghiango"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 rounded-lg border border-borderline bg-canvas px-4 py-2 text-center text-slate-200 hover:border-accent hover:text-accent transition"
+              class="inline-flex items-center rounded-lg border border-line bg-white px-3.5 py-2.5 font-medium text-ink hover:border-slate-300 hover:bg-subtle transition"
             >
               LinkedIn ↗
             </a>
@@ -452,20 +777,52 @@
               href="https://github.com/nghiaapfx-ai"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex-1 rounded-lg border border-borderline bg-canvas px-4 py-2 text-center text-slate-200 hover:border-accent hover:text-accent transition"
+              class="inline-flex items-center rounded-lg bg-ink px-3.5 py-2.5 font-medium text-white hover:bg-slate-800 transition"
             >
               GitHub ↗
             </a>
           </div>
         </div>
-      </div>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
-        <span>© 2026 Ngo Minh Nghia. All rights reserved.</span>
-        <span>nghiaapfx-ai.github.io</span>
-      </div>
-    </footer>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-muted">
+          <span>© 2026 Ngo Minh Nghia. All rights reserved.</span>
+          <a href="#top" class="hover:text-ink transition">Back to top ↑</a>
+        </div>
+      </footer>
 
+    </div>
   </main>
+
+  <script>
+    function switchArchWorkflow(key) {
+      document.querySelectorAll('.arch-tab').forEach((tab) => {
+        const active = tab.getAttribute('data-arch-tab') === key;
+        tab.classList.toggle('bg-white', active);
+        tab.classList.toggle('text-ink', active);
+        tab.classList.toggle('shadow-xs', active);
+        tab.classList.toggle('border', active);
+        tab.classList.toggle('border-line', active);
+        tab.classList.toggle('font-semibold', active);
+        tab.classList.toggle('text-muted', !active);
+        tab.classList.toggle('font-medium', !active);
+      });
+
+      document.querySelectorAll('.arch-panel').forEach((panel) => {
+        panel.classList.toggle('hidden', panel.id !== 'arch-panel-' + key);
+      });
+    }
+
+    function copyEmail(btn) {
+      navigator.clipboard.writeText('nghiaapfx@yahoo.com').then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('text-brandDark', 'font-semibold');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('text-brandDark', 'font-semibold');
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
