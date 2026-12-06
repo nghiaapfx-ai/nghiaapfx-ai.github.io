@@ -497,3 +497,474 @@
   </main>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ngo Minh Nghia — Systems Architecture &amp; Engineering Portfolio</title>
+  <meta name="description" content="Architecture & Engineering Portfolio of Ngo Minh Nghia — Lead & Principal Software Engineer specializing in .NET Core, Microservices, DDD, CQRS, Multi-Tenant SaaS, and Applied AI (RAG, MCP, Agents)." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#090d16',
+            surface: '#111827',
+            surfaceHover: '#162033',
+            borderline: '#1f2937',
+            accent: '#38bdf8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-canvas text-slate-200 antialiased selection:bg-accent/20 selection:text-accent">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-50 border-b border-borderline/80 bg-canvas/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+      <a href="#" class="font-mono text-sm font-semibold tracking-tight text-white hover:text-accent transition">
+        nghia.ngo<span class="text-accent">.dev</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm text-slate-400">
+        <a href="#pillars" class="hover:text-white transition">Architecture Pillars</a>
+        <a href="#case-studies" class="hover:text-white transition">Case Studies</a>
+        <a href="#showcase" class="hover:text-white transition">Code &amp; Demos</a>
+        <a href="#skills" class="hover:text-white transition">Tech Stack</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a
+          href="https://www.linkedin.com/in/nghiango"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-block font-mono text-xs text-slate-400 hover:text-white transition"
+        >
+          LinkedIn ↗
+        </a>
+        <a
+          href="https://github.com/nghiaapfx-ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-md border border-borderline bg-surface px-3.5 py-1.5 font-mono text-xs text-slate-200 hover:border-accent hover:text-accent transition"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6">
+
+    <!-- Hero Section -->
+    <section class="py-20 sm:py-24 border-b border-borderline">
+      <div class="inline-flex items-center gap-2 rounded-full border border-borderline bg-surface px-3.5 py-1 font-mono text-xs text-accent mb-6">
+        <span class="h-1.5 w-1.5 rounded-full bg-accent"></span>
+        <span>Lead &amp; Principal Software Engineer • 12+ Years Experience</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.15] max-w-4xl">
+        Ngo Minh Nghia — Architecting Distributed Systems, Multi-Tenant SaaS &amp; Enterprise AI.
+      </h1>
+
+      <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
+        Engineering portfolio focused on <strong class="text-slate-200 font-medium">system design, architectural trade-offs, and hands-on implementation</strong> across <strong class="text-slate-200 font-medium">.NET Core, Microservices, DDD, CQRS, Event Sourcing</strong>, and production <strong class="text-slate-200 font-medium">RAG / Vector Search / MCP</strong> workflows.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a
+          href="#case-studies"
+          class="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-sky-300 transition shadow-sm"
+        >
+          Read Case Studies
+        </a>
+        <a
+          href="./assets/NghiaNgo_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rounded-lg border border-borderline bg-surface px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 hover:bg-surfaceHover transition"
+        >
+          Full Resume (PDF) ↗
+        </a>
+        <a
+          href="mailto:nghiaapfx@yahoo.com"
+          class="px-3 py-2.5 font-mono text-xs text-slate-400 hover:text-accent transition"
+        >
+          nghiaapfx@yahoo.com
+        </a>
+      </div>
+
+      <!-- Architecture & Experience Highlights -->
+      <div class="mt-14 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-borderline/60">
+        <div>
+          <div class="font-mono text-2xl font-bold text-white">12+ Yrs</div>
+          <div class="mt-1 text-xs text-slate-400">Enterprise &amp; Cloud Delivery</div>
+        </div>
+        <div>
+          <div class="font-mono text-2xl font-bold text-white">DDD &amp; CQRS</div>
+          <div class="mt-1 text-xs text-slate-400">Event Sourcing &amp; Microservices</div>
+        </div>
+        <div>
+          <div class="font-mono text-2xl font-bold text-white">Multi-Tenant</div>
+          <div class="mt-1 text-xs text-slate-400">SaaS &amp; Micro-Frontend Systems</div>
+        </div>
+        <div>
+          <div class="font-mono text-2xl font-bold text-white">RAG &amp; MCP</div>
+          <div class="mt-1 text-xs text-slate-400">.NET AI Agents &amp; Vector Search</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Engineering Pillars -->
+    <section id="pillars" class="py-16 border-b border-borderline">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">How I Architect</p>
+        <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Core Engineering Pillars</h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-accent mb-3">01 // BACKEND &amp; DISTRIBUTED</div>
+            <h3 class="text-lg font-semibold text-white">Microservices, DDD &amp; CQRS</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Structuring complex domain logic with clean boundaries, asynchronous workflows, Event Sourcing, and high-throughput processing in ASP.NET Core and Golang.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">.NET Core</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Golang</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Event Sourcing</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-accent mb-3">02 // APPLIED AI IN .NET</div>
+            <h3 class="text-lg font-semibold text-white">RAG, Vector Search &amp; MCP</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Building retrieval-augmented pipelines, semantic search over enterprise documents, AI agents, and Model Context Protocol (MCP) integrations grounded in internal domain context.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">RAG &amp; Embeddings</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">MCP in .NET</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">AI Agents</span>
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <div>
+            <div class="font-mono text-xs text-accent mb-3">03 // FULL-STACK &amp; CLOUD OPS</div>
+            <h3 class="text-lg font-semibold text-white">Micro-Frontends &amp; CI/CD</h3>
+            <p class="mt-3 text-sm text-slate-400 leading-relaxed">
+              Decoupling large frontend applications via Angular Module Federation alongside React/Next.js, with automated Azure DevOps delivery, Docker, and cloud deployments.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5 font-mono text-[11px] text-slate-300">
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Module Federation</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Azure DevOps</span>
+            <span class="rounded bg-canvas px-2.5 py-1 border border-borderline">Docker</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Architecture & Engineering Case Studies (Replaces raw Work Experience list) -->
+    <section id="case-studies" class="py-16 border-b border-borderline">
+      <div class="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">System Design &amp; Trade-Offs</p>
+          <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Architecture &amp; Engineering Case Studies</h2>
+          <p class="mt-2 text-sm text-slate-400">
+            Selected architectural challenges and solutions. For full chronological work history, see the <a href="./assets/NghiaNgo_Resume.pdf" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">Resume (PDF)</a>.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <!-- Case Study 1 -->
+        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white">
+              Case Study 01 — Real-Time Financial Analytics, Micro-Frontends &amp; .NET RAG/MCP
+            </h3>
+            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
+              .NET Core • Angular 15 • AI
+            </span>
+          </div>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
+              <p class="text-slate-400">
+                Deliver real-time portfolio tracking and automated financial reporting for fund managers while modernizing legacy UIs and enabling accurate domain-grounded AI queries.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
+              <p class="text-slate-400">
+                Migrated UI to Micro-Frontends (Angular 15 + Module Federation on Azure App Services) and .NET Core DDD/CQRS APIs; built RAG, vector search, AI agents, and MCP workflows over internal documents.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
+              <p class="text-slate-400">
+                Shorter release cycles via independent frontend modules, stronger domain modularity, automated CI/CD governance in Azure DevOps, and reduced LLM hallucination via grounded retrieval.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 2 -->
+        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white">
+              Case Study 02 — High-Throughput Workflow Engine &amp; Global Data Sync
+            </h3>
+            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
+              Golang • CQRS • GS1 GDSN
+            </span>
+          </div>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
+              <p class="text-slate-400">
+                Migrate and scale data synchronization across the GS1 GDSN network while maximizing task execution throughput on cloud infrastructure.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
+              <p class="text-slate-400">
+                Engineered a dedicated workflow processing microservice (<code class="font-mono text-xs text-accent">TacoTruck</code> workflow) in Golang using CQRS and the Mediator pattern, paired with ReactJS/Redux and JWT security.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
+              <p class="text-slate-400">
+                Improved cloud compute efficiency, cleaner separation of read/write concerns, and reliable high-volume synchronization across distributed nodes.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case Study 3 -->
+        <article class="rounded-xl border border-borderline bg-surface p-6 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-white">
+              Case Study 03 — Multi-Tenant SaaS, Event Sourcing &amp; Real-Time Platforms
+            </h3>
+            <span class="font-mono text-xs text-accent bg-canvas px-3 py-1 rounded border border-borderline">
+              .NET Core • Event Sourcing • Node.js
+            </span>
+          </div>
+
+          <div class="mt-5 grid gap-4 md:grid-cols-3 text-sm leading-relaxed">
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Context &amp; Challenge</div>
+              <p class="text-slate-400">
+                Build customizable multi-tenant commerce (<code class="font-mono text-xs text-slate-300">Epilog</code>) with secure payments, alongside real-time social, search, and enterprise logistics/payroll systems.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-accent mb-1.5">Architectural Decisions</div>
+              <p class="text-slate-400">
+                Combined .NET Core and Angular for multi-tenant customization with Node.js and Event Sourcing/CQRS; applied Elasticsearch, WebSocket cluster sync, and ASP.NET Core MVC across earlier enterprise platforms.
+              </p>
+            </div>
+            <div class="rounded-lg bg-canvas/70 border border-borderline/70 p-4">
+              <div class="font-mono text-xs font-semibold text-slate-300 mb-1.5">Engineering Impact</div>
+              <p class="text-slate-400">
+                Full auditability via event streams, multi-tenant extensibility, and proven delivery across high-reliability enterprise domains.
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Selected Code & Architecture Showcase -->
+    <section id="showcase" class="py-16 border-b border-borderline">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">Repositories &amp; Prototypes</p>
+          <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Selected Code &amp; Architecture Showcase</h2>
+        </div>
+        <a
+          href="https://github.com/nghiaapfx-ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs text-accent hover:underline"
+        >
+          All repositories on GitHub ↗
+        </a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2">
+        <article class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent">.NET Solution</span>
+              <a
+                href="https://github.com/nghiaapfx-ai/keyloop-unified-document-viewer"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-slate-400 hover:text-white transition"
+              >
+                Repository ↗
+              </a>
+            </div>
+            <h3 class="mt-2 text-lg font-bold text-white">Unified Document Viewer (.NET)</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Modular .NET backend implementation for unified document viewing and API workflows, structured with clear boundaries and interactive SwaggerUI documentation.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2 font-mono text-xs text-slate-400">
+            <span>C# / .NET</span>
+            <span>•</span>
+            <span>SwaggerUI</span>
+            <span>•</span>
+            <span>Clean Architecture</span>
+          </div>
+        </article>
+
+        <article class="rounded-xl border border-borderline bg-surface p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs text-accent">Architecture Focus</span>
+              <a
+                href="https://github.com/nghiaapfx-ai"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-xs text-slate-400 hover:text-white transition"
+              >
+                GitHub Profile ↗
+              </a>
+            </div>
+            <h3 class="mt-2 text-lg font-bold text-white">Multi-Tenant SaaS &amp; .NET RAG / MCP</h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Practical design patterns for tenant context handling, semantic vector search, AI agents, and MCP integration inside enterprise .NET applications.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-borderline/70 flex flex-wrap gap-2 font-mono text-xs text-slate-400">
+            <span>Multi-Tenant</span>
+            <span>•</span>
+            <span>RAG &amp; Vector Search</span>
+            <span>•</span>
+            <span>MCP &amp; Agents</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical Skills Matrix -->
+    <section id="skills" class="py-16 border-b border-borderline">
+      <div class="mb-10">
+        <p class="font-mono text-xs uppercase tracking-widest text-accent">Technical Stack</p>
+        <h2 class="mt-1.5 text-2xl sm:text-3xl font-bold text-white">Skills &amp; Ecosystem</h2>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Languages</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            C#, TypeScript, JavaScript, Golang
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Architecture &amp; Patterns</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            Microservices, Domain-Driven Design, CQRS, Event-Driven Architecture, Event Sourcing, Multi-Tenant SaaS
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">AI Integration</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            LLM Orchestration, RAG, Vector Search &amp; Embeddings, AI Agents, Model Context Protocol (MCP) in .NET, Prompt &amp; Context Management
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Backend &amp; Real-Time</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            ASP.NET Core, Node.js, NestJS, Express.js, SignalR, WebSockets, Entity Framework
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Frontend &amp; UI</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            Angular (Module Federation), Next.js, ReactJS, Redux, Tailwind CSS, Material UI, PrimeNG
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-borderline bg-surface p-5">
+          <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-accent">Databases &amp; Cloud</h3>
+          <p class="mt-2.5 text-sm text-slate-300 leading-relaxed">
+            SQL Server, MySQL, MongoDB, Elasticsearch, Azure, AWS, GCP, Docker, Azure DevOps
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Footer -->
+    <footer id="contact" class="py-16">
+      <div class="rounded-2xl border border-borderline bg-surface p-8 sm:p-10 flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+        <div class="max-w-xl">
+          <p class="font-mono text-xs uppercase tracking-widest text-accent">Get In Touch</p>
+          <h2 class="mt-2 text-2xl font-bold text-white">Architecture &amp; Senior Engineering Inquiries</h2>
+          <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+            Ho Chi Minh City, Vietnam • B.Sc. in Computer &amp; Information Sciences, Can Tho University.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 font-mono text-xs shrink-0">
+          <a
+            href="mailto:nghiaapfx@yahoo.com"
+            class="rounded-lg bg-accent px-5 py-2.5 text-center font-semibold text-slate-950 hover:bg-sky-300 transition"
+          >
+            nghiaapfx@yahoo.com
+          </a>
+          <div class="flex gap-3">
+            <a
+              href="https://www.linkedin.com/in/nghiango"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 rounded-lg border border-borderline bg-canvas px-4 py-2 text-center text-slate-200 hover:border-accent hover:text-accent transition"
+            >
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://github.com/nghiaapfx-ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 rounded-lg border border-borderline bg-canvas px-4 py-2 text-center text-slate-200 hover:border-accent hover:text-accent transition"
+            >
+              GitHub ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-slate-500">
+        <span>© 2026 Ngo Minh Nghia. All rights reserved.</span>
+        <span>nghiaapfx-ai.github.io</span>
+      </div>
+    </footer>
+
+  </main>
+</body>
+</html>
