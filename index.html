@@ -56,7 +56,7 @@
 
       <div class="flex items-center gap-2.5">
         <a
-          href="./assets/NghiaNgo-Resume-V2.pdf"
+          href="./assets/NghiaNgo_Resume.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="hidden sm:inline-flex items-center rounded-lg border border-line bg-white px-3.5 py-1.5 font-mono text-xs font-medium text-ink hover:border-slate-300 hover:bg-subtle transition"
@@ -195,34 +195,44 @@
                 </div>
               </div>
 
-              <!-- Workflow 2: Grounded RAG, Vector Search & MCP -->
-              <div id="arch-panel-rag" class="arch-panel hidden mt-4 space-y-2.5 font-mono text-xs">
-                <div class="rounded-lg border border-line bg-subtle p-3">
-                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-muted mb-1">
-                    <span>01. Ingestion &amp; Indexing</span>
-                    <span class="text-brandDark">Tenant Scoped</span>
+              <!-- Workflow 2: Unified Docs Business + RAG Prompt Workflow -->
+              <div id="arch-panel-rag" class="arch-panel hidden mt-4 space-y-1.5 font-mono text-xs">
+                <div class="rounded-lg border border-violet-200 bg-violet-50/60 p-2">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-violet-900 mb-0.5">
+                    <span>01. Unified Documents Core</span>
+                    <span>Sales + Promotion</span>
                   </div>
-                  <div class="text-ink font-medium">Enterprise Docs &amp; Domain Data → Chunks &amp; Embeddings</div>
+                  <div class="text-ink font-medium">External Services → Aggregated Unified Docs &amp; Responses</div>
                 </div>
 
-                <div class="flex justify-center text-[10px] text-slate-400">↓ Query + Metadata Filter ↓</div>
+                <div class="flex justify-center text-[10px] text-slate-400">↓ User Prompt → Check Memory Cache ↓</div>
 
-                <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-3">
-                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-1">
-                    <span>02. Hybrid Retrieval &amp; MCP Tools</span>
-                    <span>.NET Orchestrator</span>
+                <div class="rounded-lg border border-amber-200 bg-amber-50/70 p-2">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-amber-900 mb-0.5">
+                    <span>02. Memory Cache Layer</span>
+                    <span>In-Memory + Redis</span>
                   </div>
-                  <div class="flex flex-wrap gap-1.5 mt-1">
-                    <span class="rounded bg-white px-2 py-0.5 border border-sky-200 text-ink">Vector + Keyword</span>
-                    <span class="rounded bg-white px-2 py-0.5 border border-sky-200 text-ink">MCP Tool Connectors</span>
-                  </div>
+                  <div class="text-ink font-medium leading-snug">Cache Hit → Fast Return | Cache Miss → RAG Prompt Workflow</div>
                 </div>
 
-                <div class="flex justify-center text-[10px] text-slate-400">↓ Grounded Context + Guardrails ↓</div>
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Prompt RAG: Embed + Unified Docs Retrieval + Rerank ↓</div>
 
-                <div class="rounded-lg border border-line bg-white p-2.5 flex items-center justify-between">
-                  <span class="text-ink font-medium">AI Agent Response &amp; Citations</span>
-                  <span class="rounded bg-sky-50 px-2 py-0.5 text-[10px] text-brandDark border border-sky-200">Low Hallucination</span>
+                <div class="rounded-lg border border-sky-200 bg-sky-50/70 p-2">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-brandDark mb-0.5">
+                    <span>03. RAG Prompt Workflow</span>
+                    <span>Top-K + Agents + MCP</span>
+                  </div>
+                  <div class="text-ink font-medium leading-snug">Unified Chunks + MCP Tools → LLM → Write Memory Cache</div>
+                </div>
+
+                <div class="flex justify-center text-[10px] text-slate-400">↓ Policy Check + Approval + Grounding ↓</div>
+
+                <div class="rounded-lg border border-emerald-300 bg-emerald-50/75 p-2">
+                  <div class="flex items-center justify-between text-[10px] uppercase tracking-wider text-emerald-900 mb-0.5">
+                    <span>04. Guardrails, HITL &amp; Citations</span>
+                    <span class="rounded bg-white px-1.5 py-0.5 text-[10px] text-emerald-900 border border-emerald-300">Verified</span>
+                  </div>
+                  <div class="text-ink font-medium">Guardrails + Human-in-the-Loop → Answer + Citations</div>
                 </div>
               </div>
 
@@ -352,58 +362,212 @@
             <!-- Node Topology Diagram -->
             <div class="mt-6 rounded-xl border border-slate-800 bg-slate-950 p-5 sm:p-6 font-mono text-xs text-slate-100">
               <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pb-4 border-b border-slate-800/90">
-                <span>System Architecture</span>
-                <span class="text-sky-400">Micro-FE + DDD/CQRS + RAG/MCP</span>
+                <span>System Architecture, AI Workflow &amp; AI Integration</span>
+                <span class="text-sky-400">Micro-FE + DDD/CQRS + AI Workflow &amp; AI Integration (RAG / Agents / MCP / Guardrails / HITL / Citations)</span>
               </div>
 
               <div class="mt-5 flex flex-col items-center">
+                <!-- Frontend Layer -->
                 <div class="w-full max-w-md rounded-lg border border-sky-500/60 bg-sky-950/60 px-4 py-2.5 text-center text-sky-100 font-medium">
                   Angular 15 Micro-Frontends (Module Federation)
                 </div>
 
                 <div class="h-5 w-px bg-slate-700"></div>
 
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
+                <!-- API & AI Workflow Orchestration Layer -->
+                <div class="grid w-full max-w-2xl grid-cols-1 sm:grid-cols-2 gap-4">
                   <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
                     .NET Core DDD / CQRS APIs
                   </div>
-                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-4 py-2.5 text-center text-violet-100 font-medium">
-                    AI Agents &amp; MCP Orchestrator
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/40 p-3 text-left">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-emerald-100 font-semibold">RAG Prompt Workflow (.NET)</span>
+                      <span class="rounded bg-emerald-900/70 px-1.5 py-0.5 text-[10px] text-emerald-200 border border-emerald-500/40">Prompt Pipeline</span>
+                    </div>
+                    <div class="mt-1.5 text-[11px] text-emerald-200 leading-relaxed">
+                      <div>• <strong class="text-white">Source:</strong> Sales + Promotion → Unified Docs</div>
+                      <div>• <strong class="text-white">Prompt RAG:</strong> User Prompt → Cache/Embed → Unified Chunks</div>
+                      <div>• <strong class="text-white">Agent &amp; MCP:</strong> Context + Tools + LLM Reasoning</div>
+                      <div>• <strong class="text-white">Verify:</strong> Guardrails → HITL → Citations</div>
+                    </div>
                   </div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-2">
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                <!-- Connectors to Cache, Embeddings & LLM/MCP -->
+                <div class="relative w-full max-w-2xl h-7">
+                  <div class="absolute left-1/4 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/4 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 right-1/4 top-3.5 h-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 top-3.5 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-3.5 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/4 top-3.5 h-3.5 w-px bg-slate-700"></div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-4 py-2.5 text-center text-emerald-100 font-medium">
-                    Vector Search &amp; Embeddings
+                <div class="grid w-full max-w-2xl grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 px-3 py-2.5 text-center text-amber-100 font-medium">
+                    Redis Cache &amp; Context Store
                   </div>
-                  <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 px-4 py-2.5 text-center text-amber-100 font-medium">
-                    Redis Cache &amp; Query Middleware
+                  <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 px-3 py-2.5 text-center text-emerald-100 font-medium">
+                    Vector DB &amp; Embeddings
+                  </div>
+                  <div class="rounded-lg border border-rose-500/60 bg-rose-950/55 px-3 py-2.5 text-center text-rose-100 font-medium">
+                    LLM Provider &amp; MCP Servers
                   </div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-2">
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
-                  <div class="flex justify-center"><div class="h-5 w-px bg-slate-700"></div></div>
+                <!-- Connectors to Data Stores -->
+                <div class="relative w-full max-w-2xl h-7">
+                  <div class="absolute left-1/6 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/6 top-0 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/6 right-1/6 top-3.5 h-px bg-slate-700"></div>
+                  <div class="absolute left-1/6 top-3.5 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-3.5 h-3.5 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/6 top-3.5 h-3.5 w-px bg-slate-700"></div>
                 </div>
 
-                <div class="grid w-full max-w-xl grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="grid w-full max-w-2xl grid-cols-1 sm:grid-cols-3 gap-3">
                   <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 px-3 py-2.5 text-center text-sky-200">
                     Portfolio &amp; Analytics DB
                   </div>
                   <div class="rounded-lg border border-amber-500/50 bg-amber-950/45 px-3 py-2.5 text-center text-amber-200">
                     Elasticsearch Index
                   </div>
-                  <div class="rounded-lg border border-violet-500/50 bg-violet-950/45 px-3 py-2.5 text-center text-violet-200">
-                    Enterprise Doc Store
+                  <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 px-3 py-2.5 text-center text-violet-100">
+                    <div class="font-semibold">Unified Documents Hub</div>
+                    <div class="mt-0.5 text-[10px] text-violet-200">Sales + Promotion Services → Unified Docs</div>
                   </div>
                 </div>
 
+                <!-- Connector from Upper System Blocks into Core Business & RAG Prompt Flow -->
+                <div class="relative w-full max-w-2xl h-6">
+                  <div class="absolute left-1/4 top-0 h-3 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-0 h-3 w-px bg-slate-700"></div>
+                  <div class="absolute right-1/4 top-0 h-3 w-px bg-slate-700"></div>
+                  <div class="absolute left-1/4 right-1/4 top-3 h-px bg-slate-700"></div>
+                  <div class="absolute left-1/2 top-3 h-3 w-px bg-slate-700"></div>
+                </div>
 
+                <!-- Unified Role & Link: Core Business (Unified Docs) + RAG Workflow Synthesized from Scenarios A–D -->
+                <div class="w-full max-w-2xl rounded-xl border border-slate-700/90 bg-slate-900/90 p-3.5 space-y-3.5">
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-slate-300 pb-2 border-b border-slate-800">
+                    <span class="font-semibold text-sky-300">Core Business (Unified Docs) &amp; RAG Prompt Workflow (Scenarios A–D)</span>
+                    <span class="text-slate-400">Aggregated Docs + Selected Scenario Context</span>
+                  </div>
+
+                  <!-- Workflow A: Core Business Aggregation & Response -->
+                  <div class="rounded-lg border border-violet-500/35 bg-slate-950/70 p-2.5 space-y-2">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider">
+                      <span class="text-violet-300 font-semibold">Workflow A • Core Business: External Services → Unified Docs → Response</span>
+                      <span class="text-slate-400">Scenario D Aggregation</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-[11px]">
+                      <div class="rounded-lg border border-sky-500/50 bg-sky-950/45 p-2">
+                        <div class="text-[10px] text-sky-300 font-semibold">A1. Search / Trigger</div>
+                        <div class="mt-0.5 text-slate-200 leading-snug">VIN / context query enters orchestration</div>
+                      </div>
+
+                      <div class="rounded-lg border border-rose-500/50 bg-rose-950/40 p-2">
+                        <div class="text-[10px] text-rose-300 font-semibold">A2. Parallel External Calls</div>
+                        <div class="mt-0.5 text-slate-200 leading-snug">Parallel calls to Sales, Promotion &amp; Service APIs</div>
+                      </div>
+
+                      <div class="rounded-lg border border-violet-500/60 bg-violet-950/50 p-2">
+                        <div class="text-[10px] text-violet-300 font-semibold">A3. Unified Documents</div>
+                        <div class="mt-0.5 text-violet-100 leading-snug">Aggregate, normalize &amp; tag source into Unified Docs</div>
+                      </div>
+
+                      <div class="rounded-lg border border-emerald-500/55 bg-emerald-950/45 p-2">
+                        <div class="text-[10px] text-emerald-300 font-semibold">A4. Business Response</div>
+                        <div class="mt-0.5 text-emerald-100 leading-snug">Serve consolidated Unified Docs &amp; index knowledge</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Direct Data Feed Indicator: Workflow A (A3. Unified Documents / A4. Business Response) -> Workflow B (3. RAG Retrieve) -->
+                  <div class="rounded-lg border border-emerald-500/40 bg-emerald-950/35 px-3 py-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-[10px]">
+                    <div class="flex items-center gap-1.5 text-emerald-200 font-medium">
+                      <span class="rounded bg-violet-950/80 border border-violet-500/50 px-1.5 py-0.5 text-violet-200 font-semibold">A3. Unified Documents</span>
+                      <span class="text-slate-400">/</span>
+                      <span class="rounded bg-emerald-950/80 border border-emerald-500/50 px-1.5 py-0.5 text-emerald-200 font-semibold">A4. Business Response</span>
+                    </div>
+                    <div class="text-emerald-300 font-semibold tracking-wide">
+                      ──▶ feeds retrieval context ──▶
+                    </div>
+                    <div class="flex items-center gap-1.5 text-emerald-200 font-medium">
+                      <span class="rounded bg-emerald-950/90 border border-emerald-400/60 px-1.5 py-0.5 text-emerald-100 font-semibold">3. RAG Retrieve</span>
+                      <span class="text-slate-400">(Workflow B)</span>
+                    </div>
+                  </div>
+
+                  <!-- Cross-Scenario Relationships (C -> B -> D -> A) & Context Synthesis -->
+                  <div class="rounded-lg border border-sky-500/30 bg-slate-950/55 p-2.5 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] uppercase tracking-wider text-slate-300">
+                      <span class="text-sky-300 font-semibold">Cross-Scenario Link (C → B → D → A) &amp; RAG Context</span>
+                      <span class="text-slate-400">Shared Keys: VIN • Vehicle • Lead • Tenant</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-[10px]">
+                      <div class="rounded border border-emerald-500/40 bg-slate-900/90 p-1.5">
+                        <div class="font-semibold text-emerald-300">1. Scen. C (Demand)</div>
+                        <div class="text-slate-200 mt-0.5 leading-snug">Lead intake, details &amp; follow-up log → feeds vehicle interest</div>
+                      </div>
+                      <div class="rounded border border-amber-500/40 bg-slate-900/90 p-1.5">
+                        <div class="font-semibold text-amber-300">2. Scen. B (Supply)</div>
+                        <div class="text-slate-200 mt-0.5 leading-snug">Stock filter &amp; &gt;90d aging actions → links candidate vehicles/VINs</div>
+                      </div>
+                      <div class="rounded border border-violet-500/45 bg-slate-900/90 p-1.5">
+                        <div class="font-semibold text-violet-300">3. Scen. D (Operate)</div>
+                        <div class="text-slate-200 mt-0.5 leading-snug">VIN unified docs &amp; source tags → central record for RAG &amp; lookup</div>
+                      </div>
+                      <div class="rounded border border-sky-500/45 bg-slate-900/90 p-1.5">
+                        <div class="font-semibold text-sky-300">4. Scen. A (Ownership)</div>
+                        <div class="text-slate-200 mt-0.5 leading-snug">Bay + Technician availability &amp; appointment → after-sales lifecycle</div>
+                      </div>
+                    </div>
+
+                    <div class="rounded border border-slate-800 bg-slate-900/70 px-2 py-1.5 text-[10px] text-slate-300 leading-snug">
+                      <span class="font-semibold text-amber-300">Boundary &amp; RAG Link:</span>
+                      <span>Each scenario keeps its bounded domain rules &amp; writes; <strong class="text-white">Workflow B (RAG)</strong> reads &amp; synthesizes selected signals from A–D + <strong class="text-white">Unified Docs</strong> for grounded answers, while mutations still go through domain commands/APIs.</span>
+                    </div>
+                  </div>
+
+                  <!-- Workflow B: User Prompt Processing via RAG & Memory Cache -->
+                  <div class="rounded-lg border border-emerald-500/35 bg-slate-950/70 p-2.5 space-y-2">
+                    <div class="flex items-center justify-between text-[10px] uppercase tracking-wider">
+                      <span class="text-emerald-300 font-semibold">Workflow B • RAG Prompt Workflow (Synthesized Context + Cache + Agent/MCP)</span>
+                      <span class="text-amber-300">Prompt → Cache → Retrieve → Verify</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-2 items-stretch text-[11px]">
+                      <div class="rounded-lg border border-sky-500/50 bg-sky-950/50 p-2 text-center">
+                        <div class="text-[10px] text-sky-300 font-semibold">1. User Prompt</div>
+                        <div class="mt-0.5 text-slate-200 leading-snug">Prompt + Tenant ACL enters API</div>
+                      </div>
+
+                      <div class="rounded-lg border border-amber-500/60 bg-amber-950/55 p-2 text-center">
+                        <div class="text-[10px] text-amber-300 font-semibold">2. Memory Cache</div>
+                        <div class="mt-0.5 text-amber-100 leading-snug">Hit → Fast Return<br/>Miss → RAG Flow</div>
+                      </div>
+
+                      <div class="rounded-lg border border-emerald-500/60 bg-emerald-950/55 p-2 text-center">
+                        <div class="text-[10px] text-emerald-300 font-semibold">3. RAG Retrieve</div>
+                        <div class="mt-0.5 text-emerald-100 leading-snug">Embed + Query Unified Docs &amp; A–D Signals</div>
+                      </div>
+
+                      <div class="rounded-lg border border-violet-500/60 bg-violet-950/55 p-2 text-center">
+                        <div class="text-[10px] text-violet-300 font-semibold">4. Agent &amp; MCP</div>
+                        <div class="mt-0.5 text-violet-100 leading-snug">Context + MCP Servers &amp; LLM</div>
+                      </div>
+
+                      <div class="rounded-lg border border-rose-500/50 bg-rose-950/45 p-2 text-center">
+                        <div class="text-[10px] text-rose-300 font-semibold">5. Safety &amp; Out</div>
+                        <div class="mt-0.5 text-rose-100 leading-snug">Guardrails + HITL → Answer + Citations</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -460,7 +624,7 @@
                       <span>Application Layer • Use Cases &amp; Orchestration</span>
                       <span class="shrink-0">CQRS Commands / Queries / Ports</span>
                     </div>
-                    <div class="text-ink font-medium break-words">Handlers, Validators, Pipelines, RAG &amp; MCP Interfaces</div>
+                    <div class="text-ink font-medium break-words">CQRS Handlers, RAG Retriever/Reranker Ports, Agent Loop &amp; MCP Interfaces</div>
                   </button>
 
                   <button
@@ -486,7 +650,7 @@
                       <span>Outer Layer • Infrastructure &amp; Adapters</span>
                       <span class="shrink-0">Implements Inner Ports</span>
                     </div>
-                    <div class="text-slate-700 font-medium break-words">EF Core / SQL / Elastic, Redis, Vector Store, LLM / MCP Clients, Azure</div>
+                    <div class="text-slate-700 font-medium break-words">EF Core / SQL / Elastic, Redis, Chunk/Vector Store, Embedding/LLM &amp; MCP Adapters, Azure</div>
                   </button>
                 </div>
 
